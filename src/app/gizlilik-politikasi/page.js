@@ -26,7 +26,7 @@ const sections = [
   },
   {
     title: "Tarayıcıda saklanan içerik ve API anahtarları",
-    body: "Sohbet geçmişi, notlar, görevler, sağlayıcı ayarları ve API anahtarları mevcut tarayıcınızın yerel depolamasında tutulur; KineticAI hesabıyla cihazlar arasında eşitlenmez. Bu tarayıcı verilerini temizlemek kayıtları silebilir. API anahtarları yerel depolamada şifrelenmiş olarak tutulmaz; ortak cihazlarda hesabınızı ve tarayıcı profilinizi koruyun, kullanmadığınız anahtarları sağlayıcınızdan iptal edin.",
+    body: "Sohbet geçmişi, notlar, görevler ve çalışma alanı tercihleri Firebase Firestore üzerindeki hesabınıza özel çalışma alanında saklanır ve aynı hesapla kullandığınız cihazlarda eşitlenebilir. API anahtarları bu bulut kaydına dahil edilmez; sağlayıcı bağlantıları tarayıcıda tutulur. Tarayıcı verilerini temizlemek API bağlantılarını kaldırabilir. Ortak cihazlarda hesabınızı ve tarayıcı profilinizi koruyun; kullanmadığınız anahtarları sağlayıcınızdan iptal edin.",
   },
   {
     title: "AI istekleri, görseller ve web araması",
@@ -68,7 +68,7 @@ const sections = [
   },
   {
     title: "Saklama ve silme",
-    body: "Firebase kullanıcı hesabı ve KineticAI kullanıcı kaydı, hesabınız etkin olduğu sürece hizmet ve güvenlik amacıyla tutulur. Hesap ayarlarından, güvenlik için yakın zamanda yeniden giriş yaptıktan sonra hesabınızı silebilirsiniz; bu işlem Firebase kullanıcı hesabını ve KineticAI kullanıcı kaydını siler, mevcut tarayıcıdaki yerel sohbet, not, görev, sağlayıcı ayarı ve API anahtarı kayıtlarını temizler. Başka cihazlardaki eşitlenmemiş tarayıcı verileri için o cihazlarda ayrıca silme yapmanız gerekir. Firebase ve Google'ın altyapı yedekleri veya sağlayıcıların kendi kayıtları kendi saklama politikalarına tabi olabilir.",
+    body: "Firebase kullanıcı hesabı ve KineticAI çalışma alanı, hesabınız etkin olduğu sürece hizmet ve güvenlik amacıyla tutulur. Hesap ayarlarından, güvenlik için yakın zamanda yeniden giriş yaptıktan sonra hesabınızı silebilirsiniz; bu işlem Firebase kullanıcı hesabını ve KineticAI çalışma alanı kaydını siler. API anahtarları tarayıcıda tutulduğu için hesabı sildikten sonra kullandığınız cihazlardaki yerel verileri ayrıca temizleyin. Firebase ve Google'ın altyapı yedekleri veya sağlayıcıların kendi kayıtları kendi saklama politikalarına tabi olabilir.",
   },
   {
     title: "KVKK kapsamındaki başvurular",

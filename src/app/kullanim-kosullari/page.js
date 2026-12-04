@@ -13,12 +13,12 @@ const sections = [
     body: "KineticAI by True Kinetic Studios; sohbet, not, görev ve kaynak çalışma alanını desteklenen yapay zeka sağlayıcılarına bağlayan beta aşamasındaki bir arayüzdür. Model yanıtlarını KineticAI değil, seçtiğiniz sağlayıcı üretir. Beta süresince özellikler, günlük sınırlar ve arayüz değişebilir; bakım veya sağlayıcı kesintileri hizmeti geçici olarak etkileyebilir.",
   },
   {
-    title: "2. Hesap, içerik ve yerel kayıtlar",
-    body: "Hesap bilgilerinizi korumak ve hesabınızı başkalarıyla paylaşmamak sizin sorumluluğunuzdadır. Sohbetler, notlar, görevler ve sağlayıcı bağlantıları şu an kullandığınız tarayıcıda saklanır; hesabınıza bağlanarak cihazlar arasında eşitlenmez. Tarayıcı verilerini temizlemek bu içerikleri silebilir. Önemli çalışmalarınızı düzenli olarak dışa aktarın.",
+    title: "2. Hesap, içerik ve çalışma alanı kayıtları",
+    body: "Hesap bilgilerinizi korumak ve hesabınızı başkalarıyla paylaşmamak sizin sorumluluğunuzdadır. Sohbetler, notlar, görevler ve çalışma alanı tercihleri hesabınıza özel Firestore çalışma alanında saklanabilir ve aynı hesapla cihazlar arasında eşitlenebilir. API bağlantıları ve anahtarları tarayıcıda tutulur; tarayıcı verilerini temizlemek bu bağlantıları silebilir. Önemli çalışmalarınızı düzenli olarak dışa aktarın.",
   },
   {
     title: "3. API anahtarları, sağlayıcı koşulları ve ücretler",
-    body: "Bağladığınız API anahtarı tarayıcınızın yerel depolamasında tutulur; KineticAI isteği işleyebilmek için anahtarı, mesajı ve ekleri sunucusu üzerinden seçtiğiniz AI sağlayıcısına iletir. KineticAI uygulama veritabanında sohbetleri veya API anahtarlarını saklamaz. Anahtarınızı korumak, sağlayıcının kullanım koşullarını ve veri tercihlerini incelemek, varsa sağlayıcı ücretlerini ve limitlerini takip etmek size aittir. Ücretsiz kullanım katmanları ve fiyatlar sağlayıcı tarafından değiştirilebilir; bağlamadan önce sağlayıcının güncel fiyat sayfasını kontrol edin.",
+    body: "Bağladığınız API anahtarı tarayıcınızın yerel depolamasında tutulur; KineticAI isteği işleyebilmek için anahtarı, mesajı ve ekleri sunucusu üzerinden seçtiğiniz AI sağlayıcısına iletir. Sohbet, not ve görev çalışma alanı hesabınıza özel Firestore kaydında saklanabilir; API anahtarları bu kayda dahil edilmez. Anahtarınızı korumak, sağlayıcının kullanım koşullarını ve veri tercihlerini incelemek, varsa sağlayıcı ücretlerini ve limitlerini takip etmek size aittir. Ücretsiz kullanım katmanları ve fiyatlar sağlayıcı tarafından değiştirilebilir; bağlamadan önce sağlayıcının güncel fiyat sayfasını kontrol edin.",
   },
   {
     title: "4. KineticAI kotası ve ödeme",

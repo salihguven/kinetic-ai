@@ -11,6 +11,7 @@ import {
   X,
 } from "@/components/KineticIcons";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import AuthScreen from "./AuthScreen";
 import KineticLogo from "./KineticLogo";
@@ -42,7 +43,7 @@ const faqs = [
   },
   {
     q: "Verilerim nerede saklanıyor?",
-            a: "Sohbetler, notlar, görevler ve sağlayıcı ayarları bu tarayıcıda tutulur. Bir AI isteği gönderdiğinizde mesajınız ve sağlayıcı anahtarınız, isteği seçtiğiniz modele iletmek için KineticAI sunucusu üzerinden geçer; sohbet içeriği KineticAI hesabınızda saklanmaz.",
+            a: "Sohbetler, notlar, görevler ve çalışma alanı tercihleri hesabınıza bağlı Firestore çalışma alanında eşitlenir. API anahtarları bu eşitlemeye dahil edilmez ve tarayıcıda kalır. Bir AI isteği gönderdiğinizde mesajınız ve sağlayıcı anahtarınız, isteği seçtiğiniz modele iletmek için KineticAI sunucusu üzerinden geçer.",
   },
   {
     q: "Hangi yapay zeka sağlayıcılarını bağlayabilirim?",
@@ -50,13 +51,15 @@ const faqs = [
   },
   {
     q: "Hesabımı silebilir miyim?",
-    a: "Evet. Hesap ayarlarından hesabınızı ve KineticAI hesabına bağlı kullanım kaydını silebilirsiniz. Bu tarayıcıdaki sohbet, not ve görev verileri de temizlenir; başka cihazlardaki yerel verileri o cihazlardan ayrıca kaldırmanız gerekir.",
+    a: "Evet. Hesap ayarlarından hesabınızı ve KineticAI hesabına bağlı çalışma alanı verilerini silebilirsiniz. API anahtarları tarayıcıda kaldığı için kullandığınız cihazdaki yerel verileri de ayrıca temizleyin.",
   },
 ];
 
-export default function LandingContent({ darkMode, setDarkMode }) {
+export default function LandingContent({ darkMode, setDarkMode, authUser = null }) {
   const [authMode, setAuthMode] = useState(null);
   const closeAuthButtonRef = useRef(null);
+  const router = useRouter();
+  const openApp = () => router.push("/app");
 
   useEffect(() => {
     if (!authMode) return undefined;
@@ -111,7 +114,7 @@ export default function LandingContent({ darkMode, setDarkMode }) {
             <Link href="/urunler" className="touch-target inline-flex items-center rounded-lg px-3 text-sm opacity-75 transition hover:bg-white/5 hover:opacity-100">Ürünler</Link>
             <a href="#nasil-calisir" className="touch-target inline-flex items-center rounded-lg px-3 text-sm opacity-75 transition hover:bg-white/5 hover:opacity-100">Nasıl çalışır?</a>
             <Link href="/updates" className="touch-target inline-flex items-center rounded-lg px-3 text-sm opacity-75 transition hover:bg-white/5 hover:opacity-100">Güncellemeler</Link>
-            <button type="button" onClick={() => setAuthMode("login")} className={`ml-1 inline-flex min-h-11 items-center rounded-xl px-4 text-sm font-semibold transition ${darkMode ? "bg-white text-zinc-950 hover:bg-zinc-200" : "bg-zinc-900 text-white hover:bg-zinc-800"}`}>Giriş yap</button>
+            <button type="button" onClick={authUser ? openApp : () => setAuthMode("login")} className={`ml-1 inline-flex min-h-11 items-center rounded-xl px-4 text-sm font-semibold transition ${darkMode ? "bg-white text-zinc-950 hover:bg-zinc-200" : "bg-zinc-900 text-white hover:bg-zinc-800"}`}>{authUser ? "Uygulamayı aç" : "Giriş yap"}</button>
           </nav>
           <div className="flex shrink-0 items-center gap-2">
           <Link href="/urunler" className="touch-target inline-flex items-center rounded-lg px-2 text-xs font-medium md:hidden">Ürünler</Link>
@@ -147,14 +150,14 @@ export default function LandingContent({ darkMode, setDarkMode }) {
             <div className="animate-fadeSlideUp delay-4 mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
             <button
               type="button"
-              onClick={() => setAuthMode("register")}
+              onClick={authUser ? openApp : () => setAuthMode("register")}
               className={`group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 text-sm font-semibold transition hover:scale-[1.02] ${
                 darkMode
                   ? "bg-white text-zinc-950 hover:bg-zinc-200"
                   : "bg-zinc-900 text-white hover:bg-zinc-800"
               }`}
             >
-              Hemen Ücretsiz Başla
+              {authUser ? "Uygulamayı aç" : "Hemen Ücretsiz Başla"}
               <Zap className="h-4 w-4 transition group-hover:rotate-12" />
             </button>
               <Link href="/urunler" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-zinc-500/20 px-5 text-sm font-medium transition hover:bg-white/[0.05]">Ürünleri keşfet</Link>
@@ -256,7 +259,7 @@ export default function LandingContent({ darkMode, setDarkMode }) {
             </div>
             <div>
               <h2 className="text-xs font-semibold uppercase tracking-wide opacity-50">Ürün</h2>
-              <ul className="mt-3 space-y-2.5 opacity-75"><li><Link href="/urunler" className="hover:underline">Ürünler</Link></li><li><Link href="/updates" className="hover:underline">Güncellemeler</Link></li><li><a href="/hakkimizda" className="hover:underline">Hakkımızda</a></li></ul>
+              <ul className="mt-3 space-y-2.5 opacity-75"><li><Link href="/urunler" className="hover:underline">Ürünler</Link></li><li><Link href="/rehber" className="hover:underline">Bağlantı rehberi</Link></li><li><Link href="/updates" className="hover:underline">Güncellemeler</Link></li><li><a href="/hakkimizda" className="hover:underline">Hakkımızda</a></li></ul>
             </div>
             <div>
               <h2 className="text-xs font-semibold uppercase tracking-wide opacity-50">Destek</h2>

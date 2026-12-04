@@ -9,6 +9,7 @@ import LandingContent from "@/components/LandingContent";
 export default function PublicLanding() {
   const [darkMode, setDarkMode] = useState(true);
   const [themeLoaded, setThemeLoaded] = useState(false);
+  const [authUser, setAuthUser] = useState(null);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
@@ -32,6 +33,7 @@ export default function PublicLanding() {
   }, [darkMode, themeLoaded]);
 
   useEffect(() => onAuthStateChanged(auth, (user) => {
+    setAuthUser(user);
     if (user) window.location.replace("/app");
   }), []);
 
@@ -43,7 +45,7 @@ export default function PublicLanding() {
         crossOrigin="anonymous"
         strategy="afterInteractive"
       />
-      <LandingContent darkMode={darkMode} setDarkMode={setDarkMode} />
+      <LandingContent darkMode={darkMode} setDarkMode={setDarkMode} authUser={authUser} />
     </>
   );
 }

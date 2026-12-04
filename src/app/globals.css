@@ -71,6 +71,12 @@ body {
   font-weight: 400;
   line-height: 1.55;
   overscroll-behavior: none;
+  overflow-x: hidden;
+}
+
+html,
+body {
+  max-width: 100%;
 }
 
 button,
@@ -152,6 +158,19 @@ select:focus-visible {
 
   .mobile-safe-bottom {
     padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  /* Long provider/model labels must wrap inside the composer instead of
+     pushing the page wider than the device viewport. */
+  .composer-model-control {
+    min-width: 0 !important;
+    width: min(12rem, 48vw) !important;
+    max-width: 48vw !important;
+  }
+
+  .composer-mode-control {
+    width: min(7rem, 30vw) !important;
+    max-width: 30vw !important;
   }
 }
 

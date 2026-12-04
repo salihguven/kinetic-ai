@@ -323,7 +323,6 @@ export default function HomeClient() {
   // the cloud copy becomes the source when it exists for this account.
   useEffect(() => {
     if (!firebaseUser || !isLoaded) {
-      setCloudWorkspaceReady(false);
       return;
     }
     let cancelled = false;
@@ -2630,7 +2629,7 @@ export default function HomeClient() {
                     <label className="flex shrink-0 items-center gap-1.5 text-[10px] opacity-75">
                       <span>{lang === "en" ? "Model" : "Model"}</span>
                       {activeProvider ? (
-                        <span className="block min-w-[180px] max-w-[46vw] sm:max-w-[280px]">
+                        <span className="composer-model-control block min-w-0 max-w-[46vw] sm:min-w-[180px] sm:max-w-[280px]">
                           <CustomSelect
                             value={activeProvider.model || ""}
                             onChange={(value) => { triggerHaptic("light"); updateProviderModel(activeProvider.id, value); }}
@@ -2649,7 +2648,7 @@ export default function HomeClient() {
                     <label className="flex min-h-9 shrink-0 items-center gap-1.5 text-[10px] opacity-75">
                       <Brain className="h-3.5 w-3.5" aria-hidden="true" />
                       <span className="sr-only">{lang === "en" ? "Reasoning level" : "Düşünme seviyesi"}</span>
-                      <span className="w-[6.5rem]">
+                      <span className="composer-mode-control w-[6.5rem]">
                         <CustomSelect
                           value={reasoningLevel}
                           onChange={(value) => setReasoningLevel(normalizeReasoningLevel(value))}
