@@ -40,6 +40,7 @@ const shapes = {
   Loader2: "M12 3.5a8.5 8.5 0 0 1 8.5 8.5",
   Lock: "M6 10h12a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 18 21H6a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 6 10Zm2.5 0V7a3.5 3.5 0 0 1 7 0v3m-3.5 4v2.5",
   LockKeyhole: "M6 10h12a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 18 21H6a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 6 10Zm2.5 0V7a3.5 3.5 0 0 1 7 0v3m-3.5 4v2.5",
+  Laptop: "M5 5.5A1.5 1.5 0 0 1 6.5 4h11A1.5 1.5 0 0 1 19 5.5v9A1.5 1.5 0 0 1 17.5 16h-11A1.5 1.5 0 0 1 5 14.5v-9ZM3 19h18M8 19l1-3h6l1 3",
   LogOut: "M10 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5m4-4 4-3-4-3m4 3H9",
   Mail: "M4 6h16v12H4zM4 7l8 6 8-6",
   Menu: "M4 6h16M4 12h16M4 18h16",
@@ -88,7 +89,7 @@ export {
   ChevronRight, ChevronUp, Cloud, Code2, Copy, Database, Download, ExternalLink,
   FileText, FileUp, Flag, Folder, FolderInput, FolderKanban, FolderPlus, Globe,
   HelpCircle, Image, KeyRound, Link2, ListTodo, Loader2, Lock, LockKeyhole, LogOut,
-  Mail, Menu, MessageSquare, Mic, Monitor, Moon, Paperclip, Pencil, Plus, RefreshCw,
+  Laptop, Mail, Menu, MessageSquare, Mic, Monitor, Moon, Paperclip, Pencil, Plus, RefreshCw,
   RotateCcw, Scale, Search, Send, Settings, Shield, ShieldCheck, Sliders, Smartphone,
   Sparkles, Square, Sun, Trash2, Upload, User, UserRound, X, Zap,
 };
@@ -136,6 +137,7 @@ const ListTodo = named("ListTodo");
 const Loader2 = named("Loader2");
 const Lock = named("Lock");
 const LockKeyhole = named("LockKeyhole");
+const Laptop = named("Laptop");
 const LogOut = named("LogOut");
 const Mail = named("Mail");
 const Menu = named("Menu");

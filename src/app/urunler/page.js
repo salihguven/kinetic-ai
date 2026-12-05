@@ -1,14 +1,14 @@
 import Link from "next/link";
 import KineticLogo from "@/components/KineticLogo";
-import { Monitor, Smartphone } from "@/components/KineticIcons";
+import { Monitor, Smartphone, Laptop } from "@/components/KineticIcons";
 
 export const metadata = {
   title: "Ürünler | KineticAI by True Kinetic Studios",
-  description: "KineticAI ürün ailesini keşfedin: şu anda beta olarak kullanılabilen web çalışma alanı ve geliştirme aşamasındaki Android sürümü.",
+  description: "KineticAI ürün ailesini keşfedin: web çalışma alanı, geliştirme aşamasındaki masaüstü uygulaması ve Android sürümü.",
   alternates: { canonical: "/urunler" },
   openGraph: {
     title: "KineticAI ürün ailesi",
-    description: "KineticAI web sürümünü deneyin ve Android uygulamasının yayın durumunu takip edin.",
+    description: "KineticAI web sürümünü deneyin; masaüstü ve Android uygulamalarının yayın durumunu takip edin.",
     type: "website",
     images: [{ url: "/kineticai-hero.webp", width: 1600, height: 900, alt: "KineticAI marka görseli" }],
   },
@@ -33,6 +33,14 @@ const products = [
     description: "Android için ayrı bir mobil deneyim üzerinde çalışılıyor. Uygulama henüz Google Play’de yayımlanmadı ve indirme bağlantısı bulunmuyor.",
     available: false,
   },
+  {
+    id: "desktop",
+    name: "KineticAI for Desktop",
+    platform: "Windows uygulaması",
+    status: "Geliştirme aşamasında",
+    description: "KineticAI deneyimini ayrı bir Windows uygulaması penceresinde kullanmak için hazırlanıyor. İlk sürüm web hesabınızla çalışacak; hazır olduğunda indirme bağlantısı Güncellemeler bölümünde paylaşılacak.",
+    available: false,
+  },
 ];
 
 export default function ProductsPage() {
@@ -52,8 +60,8 @@ export default function ProductsPage() {
         <div className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#10111a] px-5 py-8 sm:px-9 sm:py-11 lg:px-12">
           <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[55%] bg-cover bg-center opacity-75 sm:block" style={{ backgroundImage: "linear-gradient(90deg, #10111a 0%, rgba(16,17,26,.45) 48%, rgba(16,17,26,.08) 100%), url('/kineticai-hero.webp')" }} />
           <p className="text-xs font-medium text-violet-300 sm:text-sm">KineticAI · Platformlar</p>
-          <h1 className="mt-3 max-w-2xl text-3xl font-semibold leading-tight tracking-tight sm:mt-4 sm:text-4xl">Tek çalışma alanı. Web’de hazır, Android’de geliştirme aşamasında.</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-6 text-gray-300 sm:text-base sm:leading-7">KineticAI’ın bugünkü web sürümünü deneyin. Android uygulaması henüz yayımlanmadı; hazır olduğunda burada ve Güncellemeler sayfasında duyurulacak.</p>
+            <h1 className="mt-3 max-w-2xl text-3xl font-semibold leading-tight tracking-tight sm:mt-4 sm:text-4xl">Tek çalışma alanı. Web’de hazır, masaüstü ve Android’de sırada.</h1>
+          <p className="mt-4 max-w-2xl text-sm leading-6 text-gray-300 sm:text-base sm:leading-7">KineticAI’ın web sürümünü bugün deneyin. Windows masaüstü uygulaması ve Android sürümü geliştirme aşamasında; yayınlandıklarında burada ve Güncellemeler sayfasında duyurulacak.</p>
         </div>
 
         <section aria-labelledby="product-list-title" className="mt-9 sm:mt-12">
@@ -62,7 +70,7 @@ export default function ProductsPage() {
               <h2 id="product-list-title" className="text-xl font-bold sm:text-2xl">KineticAI ürün ailesi</h2>
               <p className="mt-1 text-sm text-gray-400">Platformlar ve yayın durumları</p>
             </div>
-            <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-gray-400">2 platform</span>
+            <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-gray-400">3 platform</span>
           </div>
 
           <div className="grid gap-4 lg:grid-cols-5">
@@ -72,7 +80,7 @@ export default function ProductsPage() {
                 <div className="flex flex-1 flex-col p-5 sm:p-7">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex min-w-0 items-center gap-3">
-                    <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-gray-300">{product.id === "web" ? <Monitor className="h-5 w-5" /> : <Smartphone className="h-5 w-5" />}</span>
+                    <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-gray-300">{product.id === "web" ? <Monitor className="h-5 w-5" /> : product.id === "desktop" ? <Laptop className="h-5 w-5" /> : <Smartphone className="h-5 w-5" />}</span>
                     <div className="min-w-0">
                       <p className="text-xs text-gray-500">{product.platform}</p>
                       <h3 className="mt-0.5 break-words text-lg font-semibold sm:text-xl">{product.name}</h3>
