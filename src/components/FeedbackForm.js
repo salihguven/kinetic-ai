@@ -25,11 +25,16 @@ export default function FeedbackForm({ initialType = "feedback" }) {
   const [details, setDetails] = useState("");
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
+  const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
   const [status, setStatus] = useState({ state: "idle", message: "" });
 
   async function submit(event) {
     event.preventDefault();
     if (status.state === "sending") return;
+    if (!acceptedPrivacy) {
+      setStatus({ state: "error", message: "Devam etmek için Gizlilik Politikası’nı kabul etmelisiniz." });
+      return;
+    }
     setStatus({ state: "sending", message: "Bildirim gönderiliyor…" });
 
     try {
@@ -78,6 +83,7 @@ export default function FeedbackForm({ initialType = "feedback" }) {
         <input id="feedback-email" type="email" maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} placeholder="ornek@eposta.com" autoComplete="email" className="mt-2 min-h-12 w-full rounded-xl border border-white/10 bg-[#090a10] px-4 text-sm text-white outline-none placeholder:text-gray-600 focus-visible:border-violet-400" />
       </label>
       <label aria-hidden="true" className="pointer-events-none absolute -left-[10000px] top-auto h-px w-px overflow-hidden">Web sitesi<input tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} /></label>
+      <label className="flex items-start gap-2 text-xs leading-5 text-gray-300"><input type="checkbox" required checked={acceptedPrivacy} onChange={(event) => setAcceptedPrivacy(event.target.checked)} className="mt-1 h-4 w-4 accent-emerald-500" /><span><a href="/gizlilik-politikasi" className="underline">Gizlilik Politikası</a>’nı okudum ve geri bildirimimin incelenmesi için gönderilmesini kabul ediyorum.</span></label>
       {status.message && <p role={status.state === "error" ? "alert" : "status"} className={`rounded-xl border p-3 text-sm leading-6 ${status.state === "error" ? "border-red-400/20 bg-red-400/[0.06] text-red-200" : status.state === "success" ? "border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-200" : "border-white/10 text-gray-300"}`}>{status.message}</p>}
       <button type="submit" disabled={status.state === "sending"} className="min-h-12 w-full rounded-xl bg-white px-5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:cursor-wait disabled:opacity-60">{status.state === "sending" ? "Gönderiliyor…" : "Bildirimi gönder"}</button>
     </form>

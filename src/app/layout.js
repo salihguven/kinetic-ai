@@ -2,6 +2,7 @@
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import PwaRegister from "@/components/PwaRegister";
+import CookieConsent from "@/components/CookieConsent";
 
 export const metadata = {
   metadataBase: new URL("https://truekinetichub.com.tr"),
@@ -35,6 +36,7 @@ export default function RootLayout({ children }) {
     <html lang="tr">
       <body className="antialiased">
         <PwaRegister />
+        <CookieConsent />
         {children}
       </body>
     </html>

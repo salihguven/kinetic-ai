@@ -41,6 +41,14 @@ const sections = [
     body: "Geri bildirim formuna yazdığınız bildirim türü, başlık ve açıklama; varsa iletişim e-postanız ve hesabınızla oturum açtıysanız Firebase kullanıcı kimliğiniz, bildirimi incelemek ve yanıtlamak amacıyla Firebase Firestore üzerindeki kısıtlı destek kuyruğunda saklanır. Bildiriminizle birlikte yalnızca sayfa yolu kaydedilir; sohbet metni, API anahtarı, parola ve dosya ekleri toplanmaz. IP adresi kötüye kullanımı sınırlamak için geçici hız sınırı belleğinde işlenir, destek kaydına eklenmez. Kayıtlar destek ve güvenlik amacı sürdüğü müddetçe tutulur; silme veya gizlilik talepleri için iletişim adresini kullanabilirsiniz. Güvenlik bildiriminize gizli anahtar veya kullanıcı verisi eklemeyin.",
   },
   {
+    title: "Çocukların verileri",
+    body: "KineticAI çocuklara yöneltilmiş bir hizmet değildir ve çocuklardan bilerek gereksiz kişisel veri toplamayız. Bir çocuğa ait verinin izinsiz gönderildiğini düşünüyorsanız, hesabı veya içeriği belirtmeden truekineticservices@gmail.com adresine ulaşın; gerekli incelemeyi yapıp uygun silme işlemini değerlendireceğiz.",
+  },
+  {
+    title: "E-posta tercihleri",
+    body: "KineticAI şu anda pazarlama bülteni veya tanıtım e-postası göndermemektedir. Gönderilebilecek hesap doğrulama, parola sıfırlama ve destek yanıtı gibi iletiler hizmetin çalışması için gereklidir; bu tür iletiler pazarlama aboneliği değildir.",
+  },
+  {
     title: "Reklamlar, çerezler ve Google",
     body: (
       <>

@@ -10,6 +10,7 @@ export default function PublicLanding() {
   const [darkMode, setDarkMode] = useState(true);
   const [themeLoaded, setThemeLoaded] = useState(false);
   const [authUser, setAuthUser] = useState(null);
+  const [adsConsent, setAdsConsent] = useState(false);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
@@ -32,6 +33,13 @@ export default function PublicLanding() {
     }
   }, [darkMode, themeLoaded]);
 
+  useEffect(() => {
+    const readConsent = () => setAdsConsent(window.localStorage.getItem("kinetic_cookie_consent") === "accepted");
+    readConsent();
+    window.addEventListener("kinetic-cookie-consent", readConsent);
+    return () => window.removeEventListener("kinetic-cookie-consent", readConsent);
+  }, []);
+
   useEffect(() => onAuthStateChanged(auth, (user) => {
     setAuthUser(user);
     if (user) window.location.replace("/app");
@@ -39,12 +47,7 @@ export default function PublicLanding() {
 
   return (
     <>
-      <Script
-        async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6884932807385231"
-        crossOrigin="anonymous"
-        strategy="afterInteractive"
-      />
+      {adsConsent && <Script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6884932807385231" crossOrigin="anonymous" strategy="afterInteractive" />}
       <LandingContent darkMode={darkMode} setDarkMode={setDarkMode} authUser={authUser} />
     </>
   );

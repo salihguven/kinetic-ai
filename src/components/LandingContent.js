@@ -48,7 +48,7 @@ const faqs = [
   },
   {
     q: "Hangi yapay zeka sağlayıcılarını bağlayabilirim?",
-    a: "OpenAI, Google Gemini, Groq ve OpenRouter üzerinden sunulan tüm modelleri kendi API anahtarınızla bağlayabilirsiniz.",
+    a: "Desteklenen OpenAI uyumlu, Google Gemini, Groq ve OpenRouter sağlayıcılarını kendi API anahtarınızla bağlayabilirsiniz.",
   },
   {
     q: "Hesabımı silebilir miyim?",
@@ -276,7 +276,7 @@ export default function LandingContent({ darkMode, setDarkMode, authUser = null 
             </div>
             <div>
               <h2 className="text-xs font-semibold uppercase tracking-wide opacity-50">Yasal</h2>
-              <ul className="mt-3 space-y-2.5 opacity-75"><li><a href="/gizlilik-politikasi" className="hover:underline">Gizlilik politikası</a></li><li><a href="/kullanim-kosullari" className="hover:underline">Kullanım koşulları</a></li><li><Link href="/geri-bildirim?type=feedback" className="hover:underline">Geri bildirim gönder</Link></li></ul>
+              <ul className="mt-3 space-y-2.5 opacity-75"><li><a href="/gizlilik-politikasi" className="hover:underline">Gizlilik politikası</a></li><li><a href="/kullanim-kosullari" className="hover:underline">Kullanım koşulları</a></li><li><a href="/cerez-politikasi" className="hover:underline">Çerez politikası</a></li><li><a href="/iade-politikasi" className="hover:underline">İade politikası</a></li><li><a href="/veri-silme" className="hover:underline">Veri silme talebi</a></li><li><Link href="/geri-bildirim?type=feedback" className="hover:underline">Geri bildirim gönder</Link></li></ul>
             </div>
           </div>
           <div className="mx-auto mt-8 max-w-6xl border-t pt-5 text-xs opacity-55" style={{ borderColor: darkMode ? "rgba(255,255,255,.08)" : "rgba(0,0,0,.1)" }}>
