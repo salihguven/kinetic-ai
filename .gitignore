@@ -1,3 +1,8 @@
+﻿.next/
+.next-validation-single/
+.next-validation/
+.next-*/
+node_modules/
 
 # dependencies
 /node_modules
@@ -15,6 +20,10 @@
 # next.js
 /.next/
 /out/
+/dist/
+/release/
+/electron-dist/
+/desktop-dist/
 
 # production
 /build

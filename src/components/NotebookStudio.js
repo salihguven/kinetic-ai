@@ -366,6 +366,7 @@ export default function NotebookStudio({ activeProjectId = "default", projects =
             <input
               type="text"
               placeholder={t.sourceTitlePlaceholder}
+              aria-label={lang === "en" ? "Source title" : "Kaynak başlığı"}
               value={noteTitle}
               onChange={(e) => setNoteTitle(e.target.value)}
               className="min-h-12 w-full rounded-lg border border-zinc-700/50 bg-transparent px-2.5 py-2 text-xs outline-none"
@@ -374,6 +375,7 @@ export default function NotebookStudio({ activeProjectId = "default", projects =
               rows={3}
               maxLength={MAX_NOTE_SOURCE_CHARACTERS}
               placeholder={t.sourceContentPlaceholder}
+              aria-label={lang === "en" ? "Source content" : "Kaynak içeriği"}
               value={noteText}
               onChange={(e) => setNoteText(e.target.value)}
               className="w-full resize-none rounded-lg border border-zinc-700/50 bg-transparent p-2 text-xs outline-none"

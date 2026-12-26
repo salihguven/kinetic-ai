@@ -812,6 +812,7 @@ export default function HomeClient() {
       ])]
     : [];
   const reasoningSupport = getReasoningSupport(activeProvider);
+  const effectiveReasoningLevel = reasoningSupport === "unsupported" ? "auto" : reasoningLevel;
   const secondaryProviderOptions = providers.filter((provider) => provider.id !== activeProviderId);
   const secondaryProvider = secondaryProviderOptions.find((p) => p.id === secondaryProviderId) || secondaryProviderOptions[0] || null;
   const effectiveSystemPrompt =
@@ -918,10 +919,11 @@ export default function HomeClient() {
       body: JSON.stringify({
         provider: targetProvider,
         fallbackProviders,
+        autoModelFallback: autoFallback,
         messages: msgHistory,
         systemPrompt,
         useWebSearch: useWebSearchOverride,
-        reasoningLevel,
+        reasoningLevel: effectiveReasoningLevel,
       }),
     });
 
@@ -1499,10 +1501,11 @@ export default function HomeClient() {
         body: JSON.stringify({
           provider: activeProvider,
           fallbackProviders,
+          autoModelFallback: autoFallback,
           messages: cleanHistory,
           systemPrompt: effectiveSystemPrompt,
           useWebSearch: webSearch,
-          reasoningLevel,
+          reasoningLevel: effectiveReasoningLevel,
           stream: true,
         }),
       });
@@ -2273,7 +2276,7 @@ export default function HomeClient() {
                 <p className="-mt-1 text-[10px] leading-relaxed opacity-55">
                   {lang === "en"
                     ? "If a provider fails, KineticAI can retry with another connected provider."
-                    : "Bir sağlayıcı yanıt vermezse KineticAI bağlı başka bir sağlayıcıyla yeniden deneyebilir."}
+                    : "Bir sağlayıcı yanıt vermezse bağlı başka bir sağlayıcı denenir. OpenRouter'da seçili model hata verirse aynı anahtarla ücretsiz model yönlendiricisi denenir; ücretsiz erişimde de sağlayıcı limitleri geçerlidir."}
                 </p>
 
                 <label className="flex min-h-[36px] cursor-pointer items-center justify-between">
@@ -2342,7 +2345,7 @@ export default function HomeClient() {
               onAskAI={runAIRequest}
               darkMode={darkMode}
               lang={lang}
-              reasoningLevel={reasoningLevel}
+              reasoningLevel={effectiveReasoningLevel}
             />
           </div>
         )}
@@ -2357,7 +2360,7 @@ export default function HomeClient() {
               onAskAI={runAIRequest}
               darkMode={darkMode}
               lang={lang}
-              reasoningLevel={reasoningLevel}
+              reasoningLevel={effectiveReasoningLevel}
             />
           </div>
         )}
@@ -2650,10 +2653,11 @@ export default function HomeClient() {
                       <span className="sr-only">{lang === "en" ? "Reasoning level" : "Düşünme seviyesi"}</span>
                       <span className="composer-mode-control w-[6.5rem]">
                         <CustomSelect
-                          value={reasoningLevel}
+                          value={effectiveReasoningLevel}
                           onChange={(value) => setReasoningLevel(normalizeReasoningLevel(value))}
                           darkMode={darkMode}
                           searchable={false}
+                          disabled={reasoningSupport === "unsupported"}
                           options={[
                             { value: "auto", label: lang === "en" ? "Auto" : "Otomatik" },
                             { value: "low", label: lang === "en" ? "Low" : "Düşük" },
@@ -2744,8 +2748,8 @@ export default function HomeClient() {
                   </div>
 
                   <p className="px-1 text-[10px] leading-relaxed opacity-50">
-                    {reasoningLevel !== "auto" && reasoningSupport === "unsupported"
-                      ? (lang === "en" ? "This model does not expose a reasoning control; the provider will use its default." : "Bu model düşünme seviyesi ayarını desteklemiyor; sağlayıcının varsayılanı kullanılacak.")
+                    {reasoningSupport === "unsupported"
+                      ? (lang === "en" ? "This model does not support a reasoning-level control. The selector is locked to Auto." : "Bu model düşünme seviyesi ayarını desteklemiyor. Seçici Otomatik düzeyinde kilitli.")
                       : reasoningLevel === "high"
                         ? (lang === "en" ? "High reasoning may use additional provider tokens and increase cost or latency." : "Yüksek düşünme desteklenen modellerde ek token ve maliyet/süre oluşturabilir.")
                         : (lang === "en" ? `Chat input estimate ≈ ${estimatedChatInputTokens.toLocaleString("en-US")} tokens including history. Notes add source text; tasks add generated items. Provider counts are authoritative.` : `Sohbet giriş tahmini ≈ ${estimatedChatInputTokens.toLocaleString("tr-TR")} token (geçmiş dahil). Notlar kaynak metnini, görevler üretilen maddeleri ekler. Gerçek sayaç sağlayıcı verisidir.`)}

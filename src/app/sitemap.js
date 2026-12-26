@@ -5,7 +5,7 @@ import { normalizePublicUpdate } from "@/lib/updateContent";
 export default async function sitemap() {
   await connection();
   const base = "https://truekinetichub.com.tr";
-  const staticPages = ["/", "/urunler", "/updates", "/rehber", "/hakkimizda", "/iletisim", "/geri-bildirim", "/gizlilik-politikasi", "/kullanim-kosullari"].map((path) => ({
+  const staticPages = ["/", "/urunler", "/updates", "/haberler", "/rehber", "/hakkimizda", "/iletisim", "/geri-bildirim", "/gizlilik-politikasi", "/kullanim-kosullari"].map((path) => ({
     url: `${base}${path}`,
     lastModified: new Date(),
   }));

@@ -199,6 +199,7 @@ export default function TaskManager({ activeProjectId = "default", projects = []
             value={goalInput}
             onChange={(e) => setGoalInput(e.target.value)}
             placeholder={t.taskGoalPlaceholder}
+            aria-label={lang === "en" ? "Goal for the AI task planner" : "Yapay zekâ görev planlayıcısı hedefi"}
             className="min-h-12 flex-1 rounded-xl border border-zinc-700/50 bg-transparent px-3 text-xs outline-none"
           />
           <button
@@ -263,6 +264,7 @@ export default function TaskManager({ activeProjectId = "default", projects = []
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
             placeholder={t.taskTitlePlaceholder}
+            aria-label={lang === "en" ? "New task title" : "Yeni görev başlığı"}
             className="min-h-12 min-w-[180px] flex-1 rounded-xl border border-zinc-700/50 bg-transparent px-3 text-xs outline-none"
           />
           <div className="w-40">

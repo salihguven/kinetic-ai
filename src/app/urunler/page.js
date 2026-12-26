@@ -51,6 +51,7 @@ export default function ProductsPage() {
           <Link href="/" className="touch-target inline-flex items-center gap-2.5 text-base font-semibold tracking-tight"><KineticLogo size={29} />KineticAI</Link>
           <nav aria-label="Sayfa gezinme" className="flex items-center gap-1 sm:gap-3">
             <Link href="/updates" className="touch-target inline-flex items-center rounded-lg px-2 text-xs text-gray-300 transition hover:bg-white/[0.06] hover:text-white sm:px-3 sm:text-sm">Güncellemeler</Link>
+            <Link href="/haberler" className="touch-target inline-flex items-center rounded-lg px-2 text-xs text-gray-300 transition hover:bg-white/[0.06] hover:text-white sm:px-3 sm:text-sm">Haberler</Link>
             <Link href="/app" className="touch-target inline-flex items-center rounded-xl border border-white/10 px-3 text-xs font-medium transition hover:bg-white/[0.06] sm:px-4 sm:text-sm">KineticAI&apos;ı aç</Link>
           </nav>
         </div>
@@ -113,6 +114,7 @@ export default function ProductsPage() {
         <nav className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2">
           <Link href="/hakkimizda" className="touch-target inline-flex items-center hover:text-white">Hakkımızda</Link>
           <Link href="/updates" className="touch-target inline-flex items-center hover:text-white">Güncellemeler</Link>
+          <Link href="/haberler" className="touch-target inline-flex items-center hover:text-white">Haberler</Link>
           <Link href="/geri-bildirim" className="touch-target inline-flex items-center hover:text-white">Hata bildir / öneri</Link>
           <Link href="/iletisim" className="touch-target inline-flex items-center hover:text-white">İletişim</Link>
           <Link href="/gizlilik-politikasi" className="touch-target inline-flex items-center hover:text-white">Gizlilik</Link>

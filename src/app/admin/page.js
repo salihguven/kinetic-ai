@@ -1,5 +1,5 @@
 
-import AdminClient from "./AdminClient";
+import { notFound } from "next/navigation";
 
 export const metadata = {
   title: "Sayfa bulunamadı",
@@ -8,6 +8,6 @@ export const metadata = {
 };
 
 export default function AdminPage() {
-  return <AdminClient />;
+  notFound();
 }
 

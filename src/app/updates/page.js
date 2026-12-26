@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import Link from "next/link";
 import PublicUpdates from "@/components/PublicUpdates";
 import KineticLogo from "@/components/KineticLogo";
+import PublicThemeToggle from "@/components/PublicThemeToggle";
 import { getAdminDb } from "@/lib/firebaseServer";
 import { normalizePublicUpdate } from "@/lib/updateContent";
 
@@ -47,6 +48,8 @@ export default function UpdatesPage() {
           </Link>
           <nav className="flex items-center gap-1 sm:gap-3" aria-label="Sayfa gezinme">
             <Link href="/urunler" className="touch-target hidden items-center rounded-lg px-3 text-sm text-gray-400 transition hover:text-white sm:inline-flex">Ürünler</Link>
+            <Link href="/haberler" className="touch-target inline-flex items-center rounded-lg px-2 text-xs text-gray-300 transition hover:text-white sm:px-3 sm:text-sm">Haberler</Link>
+            <PublicThemeToggle />
             <Link href="/app" className="touch-target inline-flex items-center rounded-lg border border-white/10 px-3 text-xs text-gray-200 transition hover:bg-white/[0.06] sm:px-4 sm:text-sm">Uygulamayı aç</Link>
           </nav>
         </div>
@@ -75,6 +78,7 @@ export default function UpdatesPage() {
         © KineticAI by True Kinetic Studios
         <nav className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2">
           <Link href="/urunler" className="touch-target inline-flex items-center hover:text-white">Ürünler</Link>
+          <Link href="/haberler" className="touch-target inline-flex items-center hover:text-white">Haberler</Link>
           <Link href="/geri-bildirim?type=bug" className="touch-target inline-flex items-center hover:text-white">Hata bildir</Link>
           <Link href="/geri-bildirim?type=suggestion" className="touch-target inline-flex items-center hover:text-white">Özellik öner</Link>
           <Link href="/iletisim" className="touch-target inline-flex items-center hover:text-white">İletişim</Link>

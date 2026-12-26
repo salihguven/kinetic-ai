@@ -17,6 +17,7 @@ import AuthScreen from "./AuthScreen";
 import KineticLogo from "./KineticLogo";
 import BetaBadge from "./BetaBadge";
 import Reveal from "./Reveal";
+import NewsHighlights from "./NewsHighlights";
 
 const features = [
   {
@@ -114,11 +115,13 @@ export default function LandingContent({ darkMode, setDarkMode, authUser = null 
             <Link href="/urunler" className="touch-target inline-flex items-center rounded-lg px-3 text-sm opacity-75 transition hover:bg-white/5 hover:opacity-100">Ürünler</Link>
             <a href="#nasil-calisir" className="touch-target inline-flex items-center rounded-lg px-3 text-sm opacity-75 transition hover:bg-white/5 hover:opacity-100">Nasıl çalışır?</a>
             <Link href="/updates" className="touch-target inline-flex items-center rounded-lg px-3 text-sm opacity-75 transition hover:bg-white/5 hover:opacity-100">Güncellemeler</Link>
+            <Link href="/haberler" className="touch-target inline-flex items-center rounded-lg px-3 text-sm opacity-75 transition hover:bg-white/5 hover:opacity-100">Haberler</Link>
             <button type="button" onClick={authUser ? openApp : () => setAuthMode("login")} className={`ml-1 inline-flex min-h-11 items-center rounded-xl px-4 text-sm font-semibold transition ${darkMode ? "bg-white text-zinc-950 hover:bg-zinc-200" : "bg-zinc-900 text-white hover:bg-zinc-800"}`}>{authUser ? "Uygulamayı aç" : "Giriş yap"}</button>
           </nav>
           <div className="flex shrink-0 items-center gap-2">
           <Link href="/urunler" className="touch-target inline-flex items-center rounded-lg px-2 text-xs font-medium md:hidden">Ürünler</Link>
           <Link href="/updates" className="touch-target inline-flex items-center rounded-lg px-2 text-xs font-medium md:hidden">Güncellemeler</Link>
+          <Link href="/haberler" className="touch-target inline-flex items-center rounded-lg px-2 text-xs font-medium md:hidden">Haberler</Link>
           <button
             onClick={() => setDarkMode(!darkMode)}
             className={`touch-target flex items-center justify-center rounded-xl border p-2 transition ${
@@ -167,16 +170,22 @@ export default function LandingContent({ darkMode, setDarkMode, authUser = null 
 
           <div
             role="img"
-            aria-label="KineticAI için koyu zeminde yeşil ve mor akış çizgilerinden oluşan soyut marka görseli"
-            className="relative aspect-[1.35/1] w-full overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#080910] shadow-2xl shadow-emerald-950/20 sm:aspect-[1.65/1] lg:aspect-[1.1/1]"
-            style={{ backgroundImage: "linear-gradient(90deg, rgba(8,9,16,.12), rgba(8,9,16,0) 68%), url('/kineticai-hero.webp')", backgroundPosition: "center", backgroundSize: "cover" }}
+            aria-label="KineticAI çalışma alanında sohbet, kaynaklar ve görevlerin birlikte göründüğü ürün önizlemesi"
+            className={`relative aspect-[1.35/1] w-full overflow-hidden rounded-[1.75rem] border shadow-2xl sm:aspect-[1.65/1] lg:aspect-[1.1/1] ${darkMode ? "border-white/10 bg-[#10131b] shadow-emerald-950/20" : "border-slate-200 bg-white shadow-slate-300/40"}`}
           >
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#080910]/90 via-[#080910]/25 to-transparent px-5 pb-5 pt-16 sm:px-7 sm:pb-7">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(16,185,129,.22),transparent_32%),radial-gradient(circle_at_20%_82%,rgba(139,92,246,.18),transparent_36%)]" aria-hidden="true" />
+            <div className="relative m-4 grid h-[calc(100%-2rem)] grid-cols-[4.4rem_1fr] gap-3 rounded-2xl border border-white/10 bg-black/20 p-3 backdrop-blur sm:m-6 sm:grid-cols-[5.5rem_1fr] sm:gap-4 sm:p-4">
+              <div className="space-y-2 border-r border-white/10 pr-3"><div className="h-7 w-7 rounded-lg bg-white/90" /><div className="h-2 w-10 rounded-full bg-emerald-400/80" /><div className="h-2 w-12 rounded-full bg-white/20" /><div className="h-2 w-9 rounded-full bg-white/20" /></div>
+              <div className="space-y-3"><div className="flex items-center justify-between"><span className="h-2 w-24 rounded-full bg-white/80" /><span className="h-5 w-12 rounded-full border border-emerald-400/30 bg-emerald-400/10" /></div><div className="grid gap-2 sm:grid-cols-2"><div className="h-20 rounded-xl border border-emerald-400/20 bg-emerald-400/10" /><div className="h-20 rounded-xl border border-violet-400/20 bg-violet-400/10" /></div><div className="h-24 rounded-xl border border-white/10 bg-white/[.04]" /></div>
+            </div>
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-5 pb-5 pt-16 sm:px-7 sm:pb-7">
               <p className="text-[10px] font-semibold uppercase tracking-[.22em] text-emerald-300">KineticAI · Beta</p>
-              <p className="mt-1 text-sm font-medium text-white sm:text-base">Kendi çalışma alanınız. Kendi sağlayıcılarınız.</p>
+              <p className="mt-1 text-sm font-medium text-white sm:text-base">Sohbet, kaynak ve görevler tek çalışma alanında.</p>
             </div>
           </div>
         </section>
+
+        <NewsHighlights darkMode={darkMode} />
 
         {/* ÖZELLİKLER — scroll'da sırayla beliriyor */}
         <section id="ozellikler" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 sm:py-16">
@@ -259,7 +268,7 @@ export default function LandingContent({ darkMode, setDarkMode, authUser = null 
             </div>
             <div>
               <h2 className="text-xs font-semibold uppercase tracking-wide opacity-50">Ürün</h2>
-              <ul className="mt-3 space-y-2.5 opacity-75"><li><Link href="/urunler" className="hover:underline">Ürünler</Link></li><li><Link href="/rehber" className="hover:underline">Bağlantı rehberi</Link></li><li><Link href="/updates" className="hover:underline">Güncellemeler</Link></li><li><a href="/hakkimizda" className="hover:underline">Hakkımızda</a></li></ul>
+              <ul className="mt-3 space-y-2.5 opacity-75"><li><Link href="/urunler" className="hover:underline">Ürünler</Link></li><li><Link href="/rehber" className="hover:underline">Bağlantı rehberi</Link></li><li><Link href="/updates" className="hover:underline">Güncellemeler</Link></li><li><Link href="/haberler" className="hover:underline">Yapay zekâ haberleri</Link></li><li><a href="/hakkimizda" className="hover:underline">Hakkımızda</a></li></ul>
             </div>
             <div>
               <h2 className="text-xs font-semibold uppercase tracking-wide opacity-50">Destek</h2>

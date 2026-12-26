@@ -123,7 +123,10 @@ const status = await getFirestoreUserStatus(firebaseUser.uid);
     };
   }
 
-  const { provider, fallbackProviders = [], messages, systemPrompt, useWebSearch = false } = body;
+  const { provider, fallbackProviders = [], messages, systemPrompt, useWebSearch = false, autoModelFallback = false } = body;
+  if (typeof autoModelFallback !== "boolean") {
+    return { error: { message: "Otomatik model yedeği ayarı geçersiz.", status: 400 } };
+  }
   const reasoningLevel = normalizeReasoningLevel(body.reasoningLevel);
   if (body.reasoningLevel !== undefined && body.reasoningLevel !== reasoningLevel) {
     return { error: { message: "Akıl yürütme düzeyi geçersiz.", status: 400 } };
@@ -217,6 +220,7 @@ if (modCheck.flagged) {
     status,
     provider,
     fallbackProviders,
+    autoModelFallback,
     messages,
     reasoningLevel,
     finalSystemPrompt,
@@ -289,6 +293,7 @@ export async function POST(request) {
       firebaseUser,
       provider,
       fallbackProviders,
+      autoModelFallback,
       messages,
       reasoningLevel,
       finalSystemPrompt,
@@ -325,15 +330,17 @@ export async function POST(request) {
                 messages,
                 systemPrompt: finalSystemPrompt,
                 reasoningLevel,
+                autoModelFallback,
                 onToken: (chunk) => send("chunk", { text: chunk }),
               });
               fullReply = result.reply;
-              const tokenUsage = await saveTokenUsage(firebaseUser.uid, current, result.usage);
+              const usedModel = result.usedModel || current.model;
+              const tokenUsage = await saveTokenUsage(firebaseUser.uid, { ...current, model: usedModel }, result.usage);
 
               send("done", {
                 usedProvider: current.name,
-                usedModel: current.model,
-                isFallback: i > 0,
+                usedModel,
+                isFallback: i > 0 || usedModel !== current.model,
                 webSourcesCount,
                 webSources,
                 newDailyCount: reservedDailyCount,
@@ -407,20 +414,21 @@ export async function POST(request) {
       const current = candidates[i];
       let result;
       try {
-        result = await callAIProvider({ provider: current, messages, systemPrompt: finalSystemPrompt, reasoningLevel });
+        result = await callAIProvider({ provider: current, messages, systemPrompt: finalSystemPrompt, reasoningLevel, autoModelFallback });
       } catch (err) {
         console.warn(`[OTO-GEÇİŞ] ${current.name} (${current.model}) başarısız: ${err.message}`);
         lastError = err;
         continue;
       }
 
-      const tokenUsage = await saveTokenUsage(firebaseUser.uid, current, result.usage);
+      const usedModel = result.usedModel || current.model;
+      const tokenUsage = await saveTokenUsage(firebaseUser.uid, { ...current, model: usedModel }, result.usage);
 
       return NextResponse.json({
         reply: result.reply,
         usedProvider: current.name,
-        usedModel: current.model,
-        isFallback: i > 0,
+        usedModel,
+        isFallback: i > 0 || usedModel !== current.model,
         webSourcesCount,
         webSources,
         newDailyCount: reservedDailyCount,

@@ -77,7 +77,7 @@ export function classifyProviderError({ status, rawMessage = "", model = "" }) {
   return null;
 }
 
-export async function callAIProvider({ provider, messages, systemPrompt, reasoningLevel = "auto" }) {
+export async function callAIProvider({ provider, messages, systemPrompt, reasoningLevel = "auto", autoModelFallback = false }) {
   const { type, baseUrl, apiKey, model } = provider || {};
 
   if (!type) throw new Error("Sağlayıcı türü (type) eksik.");
@@ -106,7 +106,7 @@ export async function callAIProvider({ provider, messages, systemPrompt, reasoni
     case "gemini":
       return await callGemini({ apiKey, model, messages, systemPrompt, reasoningLevel });
     case "openai-compatible":
-      return await callOpenAICompatible({ baseUrl, apiKey, model, messages, systemPrompt, reasoningLevel });
+      return await callOpenAICompatible({ baseUrl, apiKey, model, messages, systemPrompt, reasoningLevel, autoModelFallback });
     case "anthropic":
       return await callAnthropic({ baseUrl, apiKey, model, messages, systemPrompt, reasoningLevel });
     case "ollama":
@@ -123,7 +123,7 @@ export async function callAIProvider({ provider, messages, systemPrompt, reasoni
  * Hata, hiç parça gönderilmeden (ilk token'dan önce) oluşursa err._noOutput = true
  * işaretlenir, böylece çağıran taraf bunun fallback'e geçmesi gerektiğini anlar.
  */
-export async function streamAIProvider({ provider, messages, systemPrompt, onToken, reasoningLevel = "auto" }) {
+export async function streamAIProvider({ provider, messages, systemPrompt, onToken, reasoningLevel = "auto", autoModelFallback = false }) {
   const { type, baseUrl, apiKey, model } = provider || {};
   if (!type) throw new Error("Sağlayıcı türü (type) eksik.");
   if (!model && type !== "custom") throw new Error("Model adı belirtilmedi.");
@@ -132,7 +132,7 @@ export async function streamAIProvider({ provider, messages, systemPrompt, onTok
     case "gemini":
       return await streamGemini({ apiKey, model, messages, systemPrompt, onToken, reasoningLevel });
     case "openai-compatible":
-      return await streamOpenAICompatible({ baseUrl, apiKey, model, messages, systemPrompt, onToken, reasoningLevel });
+      return await streamOpenAICompatible({ baseUrl, apiKey, model, messages, systemPrompt, onToken, reasoningLevel, autoModelFallback });
     case "anthropic":
       return await streamAnthropic({ baseUrl, apiKey, model, messages, systemPrompt, onToken, reasoningLevel });
     case "ollama":
@@ -306,13 +306,15 @@ function buildOpenAIMessages({ messages, systemPrompt }) {
   ];
 }
 
-async function callOpenAICompatible({ baseUrl, apiKey, model, messages, systemPrompt, reasoningLevel }) {
+async function callOpenAICompatible({ baseUrl, apiKey, model, messages, systemPrompt, reasoningLevel, autoModelFallback = false }) {
   if (!apiKey && (baseUrl || "").includes("groq.com")) {
     throw new Error("Groq için API Key girmelisin.");
   }
 
   const cleanBase = (baseUrl || "https://api.openai.com/v1").replace(/\/+$/, "");
   const url = cleanBase.endsWith("/chat/completions") ? cleanBase : `${cleanBase}/chat/completions`;
+  const host = new URL(cleanBase).hostname.toLowerCase();
+  const useOpenRouterFallback = autoModelFallback && (host === "openrouter.ai" || host.endsWith(".openrouter.ai"));
   const headers = {
     "Content-Type": "application/json",
     ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
@@ -325,7 +327,7 @@ async function callOpenAICompatible({ baseUrl, apiKey, model, messages, systemPr
       method: "POST",
       headers,
       body: JSON.stringify({
-        model,
+        ...(useOpenRouterFallback ? { models: [model, "openrouter/free"] } : { model }),
         messages: formattedMessages,
         ...buildReasoningOptions({ type: "openai-compatible", baseUrl: cleanBase, model }, reasoningLevel),
       }),
@@ -347,6 +349,7 @@ async function callOpenAICompatible({ baseUrl, apiKey, model, messages, systemPr
   const providerUsage = data?.usage;
   return {
     reply,
+    usedModel: typeof data?.model === "string" ? data.model : model,
     usage: normalizeTokenUsage({
       inputTokens: providerUsage?.prompt_tokens ?? providerUsage?.input_tokens,
       outputTokens: providerUsage?.completion_tokens ?? providerUsage?.output_tokens,
@@ -355,7 +358,7 @@ async function callOpenAICompatible({ baseUrl, apiKey, model, messages, systemPr
   };
 }
 
-async function streamOpenAICompatible({ baseUrl, apiKey, model, messages, systemPrompt, onToken, reasoningLevel }) {
+async function streamOpenAICompatible({ baseUrl, apiKey, model, messages, systemPrompt, onToken, reasoningLevel, autoModelFallback = false }) {
   if (!apiKey && (baseUrl || "").includes("groq.com")) {
     const e = new Error("Groq için API Key girmelisin.");
     e._noOutput = true;
@@ -365,6 +368,7 @@ async function streamOpenAICompatible({ baseUrl, apiKey, model, messages, system
   const cleanBase = (baseUrl || "https://api.openai.com/v1").replace(/\/+$/, "");
   const url = cleanBase.endsWith("/chat/completions") ? cleanBase : `${cleanBase}/chat/completions`;
   const host = new URL(cleanBase).hostname.toLowerCase();
+  const useOpenRouterFallback = autoModelFallback && (host === "openrouter.ai" || host.endsWith(".openrouter.ai"));
   const supportsStreamUsage = host === "api.openai.com" || host === "api.groq.com" ||
     host === "openrouter.ai" || host.endsWith(".openrouter.ai");
   const headers = {
@@ -379,7 +383,7 @@ async function streamOpenAICompatible({ baseUrl, apiKey, model, messages, system
       method: "POST",
       headers,
       body: JSON.stringify({
-        model,
+        ...(useOpenRouterFallback ? { models: [model, "openrouter/free"] } : { model }),
         messages: formattedMessages,
         stream: true,
         ...buildReasoningOptions({ type: "openai-compatible", baseUrl: cleanBase, model }, reasoningLevel),
@@ -404,11 +408,13 @@ async function streamOpenAICompatible({ baseUrl, apiKey, model, messages, system
   let full = "";
   let gotAny = false;
   let usage = null;
+  let usedModel = model;
 
   await readSSELines(res.body, (jsonStr) => {
     if (jsonStr === "[DONE]") return;
     try {
       const obj = JSON.parse(jsonStr);
+      if (typeof obj?.model === "string" && obj.model) usedModel = obj.model;
       if (obj?.usage) {
         usage = normalizeTokenUsage({
           inputTokens: obj.usage.prompt_tokens ?? obj.usage.input_tokens,
@@ -432,7 +438,7 @@ async function streamOpenAICompatible({ baseUrl, apiKey, model, messages, system
     e._noOutput = true;
     throw e;
   }
-  return { reply: full, usage };
+  return { reply: full, usage, usedModel };
 }
 
 // ---------------------------------------------------------------------

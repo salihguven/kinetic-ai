@@ -6,12 +6,14 @@ import {
 } from "@/components/KineticIcons";
 import QuotaCard from "@/components/QuotaCard";
 import EncryptedBackupCard from "@/components/EncryptedBackupCard";
+import { useState } from "react";
 
 export default function SettingsStudio({
   lang = "tr", darkMode, setDarkMode, setLang, notificationsEnabled,
   onRequestNotifications, userProfile, onOpenAccount, onManageProviders, quota,
 }) {
   const isEn = lang === "en";
+  const [showGeneral, setShowGeneral] = useState(true);
   const card = "rounded-2xl border p-4 md:p-5 " +
     (darkMode ? "border-zinc-800 bg-zinc-900/60" : "border-zinc-200 bg-white");
   const subtext = darkMode ? "text-zinc-400" : "text-zinc-600";
@@ -51,8 +53,14 @@ export default function SettingsStudio({
 
         <div className="grid gap-4 lg:grid-cols-2">
           <section className={card} aria-labelledby="settings-general">
-            <h3 id="settings-general" className="mb-3 text-sm font-semibold">{isEn ? "General" : "Genel"}</h3>
-            <div className="divide-y divide-zinc-800/40">
+            <button type="button" onClick={() => setShowGeneral((value) => !value)} aria-expanded={showGeneral} className="flex min-h-12 w-full items-center justify-between text-left">
+              <span>
+                <span id="settings-general" className="block text-sm font-semibold">{isEn ? "General" : "Genel"}</span>
+                <span className={"mt-1 block text-[11px] " + subtext}>{isEn ? "Theme, language and notifications" : "Tema, dil ve bildirimler"}</span>
+              </span>
+              <ChevronRight className={`h-4 w-4 opacity-60 transition-transform ${showGeneral ? "rotate-90" : ""}`} />
+            </button>
+            {showGeneral && <div className="mt-2 divide-y divide-zinc-800/40">
               <button type="button" onClick={() => setDarkMode((value) => !value)} aria-pressed={darkMode} className="flex min-h-14 w-full items-center gap-3 text-left">
                 {darkMode ? <Moon className="h-4 w-4 shrink-0 text-emerald-500" /> : <Sun className="h-4 w-4 shrink-0 text-amber-500" />}
                 <span className="min-w-0 flex-1">
@@ -89,7 +97,7 @@ export default function SettingsStudio({
                 </span>
                 <ChevronRight className="h-4 w-4 opacity-55" />
               </button>
-            </div>
+            </div>}
           </section>
 
           <section className={card} aria-labelledby="settings-account">

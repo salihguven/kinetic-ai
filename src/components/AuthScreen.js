@@ -126,19 +126,18 @@ export default function AuthScreen({ darkMode, setDarkMode, embedded = false, in
 
   const card = (
     <div className="relative mx-auto w-full max-w-md">
-      <div className={`rounded-2xl border p-5 backdrop-blur-md transition-all sm:p-7 ${cardClass}`}>
-        <div className="mb-6 flex flex-col items-center text-center">
+      <div className={`rounded-[1.75rem] border p-5 backdrop-blur-md transition-all sm:p-8 ${cardClass}`}>
+        <div className="mb-7 flex items-start gap-3 text-left">
           <div className="mb-3">
             <KineticLogo size={44} darkMode={darkMode} />
           </div>
-          <div className="flex items-center justify-center gap-2">
+          <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold tracking-tight">KineticAI</h2>
             <BetaBadge darkMode={darkMode} />
           </div>
-          <p className="mt-1 max-w-xs text-xs leading-5 opacity-60">
-            Beta sürümü. Kendi AI sağlayıcı hesabınız ve anahtarınız gerekir; sağlayıcıların ücret ve kota koşulları ayrıca geçerlidir.
-          </p>
+          <p className="mt-1 max-w-xs text-xs leading-5 opacity-60">Kendi sağlayıcılarını bağladığın, sade ve kontrollü AI çalışma alanı.</p>
         </div>
+        <div className={`mb-5 rounded-xl border p-3 text-xs ${darkMode ? "border-emerald-400/20 bg-emerald-400/[.06] text-zinc-300" : "border-emerald-700/15 bg-emerald-50 text-slate-700"}`}>Hesabın varsa giriş yap; yeniysen ücretsiz hesabını birkaç saniyede oluştur.</div>
 
         <div
           className={`mb-5 grid grid-cols-2 rounded-xl p-1 text-xs font-medium ${

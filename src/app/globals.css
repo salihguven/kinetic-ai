@@ -8,11 +8,11 @@
   --kinetic-warning: #a75b08;
   --kinetic-success: #087e5b;
   --kinetic-info: #1769aa;
-  --kinetic-surface: #e4e7ec;
-  --kinetic-surface-raised: #eff1f4;
-  --kinetic-bg: #d9dde4;
-  --kinetic-border: #c4cad3;
-  --kinetic-muted: #5e6673;
+  --kinetic-surface: #f5f7fa;
+  --kinetic-surface-raised: #ffffff;
+  --kinetic-bg: #eef2f6;
+  --kinetic-border: #d5dce5;
+  --kinetic-muted: #526071;
 }
 
 .theme-dark {
@@ -38,11 +38,11 @@
   --kinetic-warning: #a75b08;
   --kinetic-success: #087e5b;
   --kinetic-info: #1769aa;
-  --kinetic-surface: #e4e7ec;
-  --kinetic-surface-raised: #eff1f4;
-  --kinetic-bg: #d9dde4;
-  --kinetic-border: #c4cad3;
-  --kinetic-muted: #5e6673;
+  --kinetic-surface: #f5f7fa;
+  --kinetic-surface-raised: #ffffff;
+  --kinetic-bg: #eef2f6;
+  --kinetic-border: #d5dce5;
+  --kinetic-muted: #526071;
   background-color: var(--kinetic-bg);
 }
 
@@ -51,7 +51,8 @@
 
 .theme-light aside,
 .theme-light header {
-  background-color: #e1e4e9 !important;
+  background-color: #f7f9fb !important;
+  border-color: #d8dee7 !important;
 }
 
 .theme-light [class~="bg-white"] {
@@ -60,11 +61,34 @@
 
 .theme-light input,
 .theme-light textarea {
-  background-color: #e7e9ee;
+  background-color: #ffffff;
+  color: #17202d;
+  border-color: #cbd4df;
 }
 
 .theme-light [class~="bg-zinc-100"] { background-color: #e5e8ed !important; }
 .theme-light [class~="bg-zinc-200"] { background-color: #d2d7df !important; }
+
+.theme-light .text-zinc-400,
+.theme-light .text-zinc-500,
+.theme-light .text-gray-400,
+.theme-light .text-gray-500 { color: #526071 !important; }
+
+.theme-light .text-zinc-300,
+.theme-light .text-gray-300 { color: #3e4a5a !important; }
+
+/* Public pages keep the user's theme choice without making every page client-only. */
+.public-light body { background: #eef2f6; color: #17202d; }
+.public-light .bg-\[\#080910\] { background-color: #eef2f6 !important; }
+.public-light .bg-\[\#0d0f19\] { background-color: rgba(247,249,251,.92) !important; }
+.public-light .bg-\[\#10111a\] { background-color: #f8fafc !important; }
+.public-light .text-white { color: #17202d !important; }
+.public-light .text-gray-300 { color: #3e4a5a !important; }
+.public-light .text-gray-400,
+.public-light .text-gray-500 { color: #526071 !important; }
+.public-light .border-white\/10,
+.public-light .border-white\/\[0\.07\] { border-color: #d5dce5 !important; }
+.public-light .public-theme-toggle { border-color: #cbd4df; color: #334155; }
 
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
