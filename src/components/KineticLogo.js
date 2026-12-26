@@ -12,7 +12,7 @@ export default function KineticLogo({ size = 32, darkMode = true }) {
       viewBox="0 0 40 40"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="shrink-0 transition-transform duration-300 hover:scale-105"
+      className="shrink-0"
       role="img"
       aria-label="KineticAI logosu"
     >

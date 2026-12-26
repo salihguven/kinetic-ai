@@ -103,7 +103,7 @@ export default function ChatEmptyState({
       {!hasProviders ? (
         <button
           onClick={onOpenProviderModal}
-          className={`animate-fadeSlideUp delay-3 flex min-h-12 items-center gap-2 rounded-xl px-5 text-xs font-semibold transition hover:scale-[1.03] ${
+          className={`animate-fadeSlideUp delay-3 flex min-h-12 items-center gap-2 rounded-xl px-5 text-xs font-semibold transition ${
             darkMode
               ? "bg-white text-zinc-950 hover:bg-zinc-200"
               : "bg-zinc-900 text-white hover:bg-zinc-800"

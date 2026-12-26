@@ -1748,7 +1748,7 @@ export default function HomeClient() {
 
   return (
     <div
-      className={`flex h-dvh overflow-hidden transition-colors safe-top safe-bottom ${darkMode
+      className={`kinetic-app flex h-dvh overflow-hidden transition-colors safe-top safe-bottom ${darkMode
           ? "theme-dark bg-zinc-950 text-zinc-100"
           : "theme-light bg-zinc-50 text-zinc-900"
         }`}

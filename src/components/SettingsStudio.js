@@ -44,7 +44,7 @@ export default function SettingsStudio({
     <section className="flex-1 overflow-y-auto p-4 md:p-7">
       <div className="mx-auto max-w-4xl space-y-6">
         <header>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-emerald-500">{isEn ? "Preferences" : "Tercihler"}</p>
+          <p className="mb-2 text-sm font-medium text-emerald-500">{isEn ? "Preferences" : "Tercihler"}</p>
           <h2 className="text-2xl font-bold tracking-tight md:text-3xl">{isEn ? "Settings" : "Ayarlar"}</h2>
           <p className={"mt-2 max-w-2xl text-sm leading-relaxed " + subtext}>
             {isEn ? "Manage app preferences, account and usage in one place." : "Uygulama tercihlerini, hesabını ve kullanımını tek yerden yönet."}
